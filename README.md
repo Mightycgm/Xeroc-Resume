@@ -4,7 +4,7 @@
 ![CSS3](https://img.shields.io/badge/-CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-A single-file responsive web resume for **Nachasil Naken (`Mightycgm`)** — Full-Stack Web Developer & IT Student, designed with a dark-mode aesthetic and red accent theme.
+A single-file responsive web resume for **Nachasil Naken (`Xeroc`)** — Full-Stack Web Developer & IT Student, designed with a dark-mode aesthetic and red accent theme.
 
 ---
 
@@ -20,7 +20,7 @@ A single-file responsive web resume for **Nachasil Naken (`Mightycgm`)** — Ful
 ## 📁 Project Structure
 
 ```text
-Mightycgm-Resume/
+Xeroc-Resume/
 ├── Resume.html   # Complete resume page (HTML + CSS + JS)
 └── USER.jpg      # Profile portrait
 ```
@@ -31,6 +31,6 @@ Mightycgm-Resume/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Mightycgm/Mightycgm-Resume.git
+   git clone https://github.com/Mightycgm/Xeroc-Resume.git
    ```
 2. Open `Resume.html` in any modern web browser.
