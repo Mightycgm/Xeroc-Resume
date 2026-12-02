@@ -63,13 +63,32 @@
         body {
             font-family: var(--font-sans);
             background-color: var(--bg-base);
-            background-image: radial-gradient(ellipse 80% 420px at 50% -80px, rgba(255, 42, 42, 0.09), transparent 70%);
+            background-image: radial-gradient(ellipse 80% 420px at 50% -80px, rgba(225, 29, 46, 0.12), transparent 70%);
             background-repeat: no-repeat;
             color: var(--text-primary);
             line-height: 1.65;
             overflow-x: hidden;
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* Subtle Cyberpunk Grid Backdrop */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 42, 42, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 42, 42, 0.035) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        main, nav, footer {
+            position: relative;
+            z-index: 1;
         }
 
         /* Language visibility */
@@ -153,7 +172,21 @@
         }
 
         .brand-prefix {
-            color: var(--accent);
+            color: var(--accent-bright);
+        }
+
+        .brand-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.05em;
+            background: var(--accent-bright);
+            vertical-align: text-bottom;
+            animation: blink 1.05s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
         .nav-links {
@@ -244,16 +277,31 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
+        }
+
+        .profile-hex {
+            position: relative;
+            width: 204px;
+            height: 224px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent-bright), rgba(255, 66, 66, 0.2));
+            clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+            filter: drop-shadow(0 0 18px rgba(225, 29, 46, 0.25));
+            transition: transform 0.3s var(--ease-out), filter 0.3s ease;
+        }
+
+        .profile-hex:hover {
+            transform: translateY(-2px);
+            filter: drop-shadow(0 0 26px rgba(255, 66, 66, 0.4));
         }
 
         .profile-img {
-            width: 196px;
-            height: 196px;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             object-position: center top;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-strong);
+            clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
             background: var(--bg-surface);
             display: block;
         }
@@ -403,22 +451,33 @@
 
         .section-head {
             display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 16px;
+            align-items: center;
+            gap: 14px;
             margin-bottom: 24px;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border);
         }
 
+        .section-num {
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-bright);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            padding: 2px 9px;
+            border-radius: 6px;
+        }
+
         .section-title {
-            font-size: 1.5rem;
+            font-size: 1.48rem;
             font-weight: 700;
             letter-spacing: -0.02em;
         }
 
         .section-sub {
-            font-size: 0.88rem;
+            margin-left: auto;
+            font-size: 0.86rem;
             color: var(--text-muted);
         }
 
@@ -437,12 +496,14 @@
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
-            transition: border-color 0.22s ease, background-color 0.22s ease;
+            transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease-out);
         }
 
         .project-card:hover {
             border-color: var(--accent-border);
             background: var(--bg-elevated);
+            box-shadow: 0 8px 28px rgba(225, 29, 46, 0.12);
+            transform: translateY(-2px);
         }
 
         .project-top {
@@ -626,9 +687,6 @@
         }
 
         .lang-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
             padding: 10px 0;
             border-bottom: 1px solid var(--border);
         }
@@ -636,6 +694,28 @@
         .lang-row:last-child {
             border-bottom: none;
             padding-bottom: 0;
+        }
+
+        .lang-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-base);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+            border-radius: var(--radius-pill);
         }
 
         .lang-name {
@@ -770,7 +850,7 @@
 <nav class="navbar" id="navbar">
     <div class="container navbar-inner">
         <a class="navbar-brand" href="#about">
-            <span class="brand-prefix">&gt;_</span>nachasil.dev
+            <span class="brand-prefix">&gt;_</span>nachasil.dev<span class="brand-cursor" aria-hidden="true"></span>
         </a>
 
         <ul class="nav-links" id="navLinks">
@@ -800,7 +880,9 @@
         <div class="container">
             <div class="hero-grid">
                 <div class="profile-frame">
-                    <img src="USER.jpg" alt="Nachasil Naken" class="profile-img">
+                    <div class="profile-hex">
+                        <img src="USER.jpg" alt="Nachasil Naken" class="profile-img">
+                    </div>
                     <div class="status-pill">
                         <span class="status-dot"></span>
                         <span data-lang-th>พร้อมรับงาน / สหกิจศึกษา</span>
@@ -863,6 +945,7 @@
     <section class="section" id="projects">
         <div class="container">
             <div class="section-head">
+                <span class="section-num">01</span>
                 <h2 class="section-title">
                     <span data-lang-th>โปรเจกต์เด่น</span>
                     <span data-lang-en>Featured Projects</span>
@@ -986,6 +1069,7 @@
     <section class="section" id="skills">
         <div class="container">
             <div class="section-head">
+                <span class="section-num">02</span>
                 <h2 class="section-title">
                     <span data-lang-th>ทักษะ &amp; เทคโนโลยี</span>
                     <span data-lang-en>Skills &amp; Technologies</span>
@@ -1051,6 +1135,7 @@
             <div class="two-col">
                 <div>
                     <div class="section-head">
+                        <span class="section-num">03</span>
                         <h2 class="section-title">
                             <span data-lang-th>ประสบการณ์</span>
                             <span data-lang-en>Experience</span>
@@ -1100,6 +1185,7 @@
 
                 <div>
                     <div class="section-head">
+                        <span class="section-num">04</span>
                         <h2 class="section-title">
                             <span data-lang-th>การศึกษา</span>
                             <span data-lang-en>Education</span>
@@ -1150,6 +1236,7 @@
     <section class="section" id="more">
         <div class="container">
             <div class="section-head">
+                <span class="section-num">05</span>
                 <h2 class="section-title">
                     <span data-lang-th>ภาษา &amp; ทักษะการทำงาน</span>
                     <span data-lang-en>Languages &amp; Soft Skills</span>
@@ -1160,12 +1247,18 @@
                 <div class="skill-group">
                     <h3><i class="fas fa-language"></i> <span data-lang-th>ภาษา</span><span data-lang-en>Languages</span></h3>
                     <div class="lang-row">
-                        <span class="lang-name"><span data-lang-th>ภาษาไทย</span><span data-lang-en>Thai</span></span>
-                        <span class="lang-level">Native</span>
+                        <div class="lang-meta">
+                            <span class="lang-name"><span data-lang-th>ภาษาไทย</span><span data-lang-en>Thai</span></span>
+                            <span class="lang-level">Native</span>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
                     </div>
                     <div class="lang-row">
-                        <span class="lang-name"><span data-lang-th>ภาษาอังกฤษ</span><span data-lang-en>English</span></span>
-                        <span class="lang-level"><span data-lang-th>สื่อสารและอ่านเอกสารเทคนิค</span><span data-lang-en>Technical &amp; Conversational</span></span>
+                        <div class="lang-meta">
+                            <span class="lang-name"><span data-lang-th>ภาษาอังกฤษ</span><span data-lang-en>English</span></span>
+                            <span class="lang-level"><span data-lang-th>สื่อสารและอ่านเอกสารเทคนิค</span><span data-lang-en>Technical &amp; Conversational</span></span>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" style="width:65%;"></div></div>
                     </div>
                 </div>
 
